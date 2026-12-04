@@ -1,0 +1,11 @@
+student_id,first_name,last_name,email,attendance,assignment_score,quiz_score,time_spent,forum_posts,resources_viewed
+C1001,Arjun,Kumar,arjun.k@university.edu,92.0,85.0,88.0,25.0,10,40
+C1002,Priya,Sharma,priya.s@university.edu,85.0,78.0,80.0,21.0,7,34
+C1003,Rahul,Verma,rahul.v@university.edu,65.0,68.0,66.0,17.0,5,26
+C1004,Neha,Gupta,neha.g@university.edu,98.0,94.0,96.0,32.0,16,54
+C1005,Amit,Patel,amit.p@university.edu,55.0,58.0,60.0,14.0,4,20
+C1006,Sneha,Iyer,sneha.i@university.edu,75.0,72.0,74.0,19.5,6,30
+C1007,Karan,Mehta,karan.m@university.edu,40.0,45.0,48.0,10.0,2,15
+C1008,Pooja,Nair,pooja.n@university.edu,90.0,86.0,88.0,26.0,9,42
+C1009,Ravi,Das,ravi.d@university.edu,100.0,97.0,99.0,35.0,19,58
+C1010,Anita,Rao,anita.r@university.edu,60.0,62.0,64.0,15.0,5,24

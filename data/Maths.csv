@@ -1,0 +1,11 @@
+student_id,first_name,last_name,email,attendance,assignment_score,quiz_score,time_spent,forum_posts,resources_viewed
+MATH101,Alex,Chen,alex.chen@university.edu,92.0,89.0,91.0,30.5,14,52
+MATH102,Maya,Patel,maya.patel@university.edu,88.0,94.0,93.0,32.0,16,58
+MATH103,Ryan,Kim,ryan.kim@university.edu,75.0,68.0,72.0,24.5,8,42
+MATH104,Sofia,Rodriguez,sofia.r@university.edu,98.0,96.0,95.0,34.5,19,62
+MATH105,Ethan,Wong,ethan.wong@university.edu,82.0,79.0,84.0,26.0,11,46
+MATH106,Olivia,Martinez,olivia.m@university.edu,65.0,58.0,62.0,20.0,6,32
+MATH107,Noah,Singh,noah.singh@university.edu,90.0,87.0,89.0,28.5,13,50
+MATH108,Emma,Thompson,emma.t@university.edu,72.0,74.0,70.0,22.5,9,38
+MATH109,Liam,Garcia,liam.garcia@university.edu,95.0,92.0,94.0,31.0,17,56
+MATH110,Ava,Wang,ava.wang@university.edu,55.0,52.0,58.0,18.0,4,28

@@ -1,0 +1,10 @@
+ansar - MES instructor
+jyothish Ideal College instructor
+Fazil - Student
+
+
+Student ID - BIO14 - Raheemah SA
+
+
+Student = MATH101 - Alex chen
+instructor = MAT451 - Farhan K
