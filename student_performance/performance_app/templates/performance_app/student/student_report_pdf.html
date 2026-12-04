@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Student Performance Report - {{ student.student_id }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 20px;
+        }
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .header p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        .section {
+            margin-bottom: 25px;
+        }
+        .section h2 {
+            color: #3498db;
+            border-bottom: 1px solid #bdc3c7;
+            padding-bottom: 8px;
+            font-size: 18px;
+        }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .info-table td {
+            padding: 8px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        .info-table td:first-child {
+            font-weight: bold;
+            width: 150px;
+            color: #2c3e50;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .metric-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            background: #f9f9f9;
+        }
+        .metric-title {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+        .metric-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .metric-status {
+            font-size: 12px;
+            margin-top: 5px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+        .status-excellent { background: #2ecc71; color: white; }
+        .status-average { background: #f39c12; color: white; }
+        .status-poor { background: #e74c3c; color: white; }
+        .risk-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .risk-yes { background: #e74c3c; color: white; }
+        .risk-no { background: #2ecc71; color: white; }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #95a5a6;
+            border-top: 1px solid #ecf0f1;
+            padding-top: 20px;
+        }
+        .suggestion-item {
+            border-left: 3px solid #3498db;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+        }
+        .priority-high { border-left-color: #e74c3c; }
+        .priority-medium { border-left-color: #f39c12; }
+        .priority-low { border-left-color: #3498db; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Student Performance Report</h1>
+        <p>Generated on {{ generated_date|date:"F d, Y" }} at {{ generated_date|time:"h:i A" }}</p>
+    </div>
+    
+    <div class="section">
+        <h2>Student Information</h2>
+        <table class="info-table">
+            <tr><td>Student ID:</td><td>{{ student.student_id }}</td></tr>
+            <tr><td>Name:</td><td>{{ student.first_name }} {{ student.last_name }}</td></tr>
+            <tr><td>Email:</td><td>{{ student.email }}</td></tr>
+            <tr><td>Course:</td><td>{{ student.course.course_name }}</td></tr>
+            <tr><td>Enrolled:</td><td>{{ student.created_at|date:"F d, Y" }}</td></tr>
+        </table>
+    </div>
+    
+    <div class="section">
+        <h2>Performance Summary</h2>
+        <table class="info-table">
+            <tr>
+                <td>Predicted Performance:</td>
+                <td><strong>{{ student.predicted_performance|title|default:"Not Predicted" }}</strong></td>
+            </tr>
+            <tr>
+                <td>Risk Status:</td>
+                <td>
+                    <span class="risk-badge {% if student.is_at_risk %}risk-yes{% else %}risk-no{% endif %}">
+                        {% if student.is_at_risk %}AT RISK{% else %}SAFE{% endif %}
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td>Confidence:</td>
+                <td>{{ confidence|default:"85" }}%</td>
+            </tr>
+        </table>
+    </div>
+    
+    <div class="section">
+        <h2>Academic Metrics</h2>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-title">Attendance</div>
+                <div class="metric-value">{{ student.attendance }}%</div>
+                <span class="metric-status 
+                    {% if student.attendance >= 80 %}status-excellent
+                    {% elif student.attendance >= 60 %}status-average
+                    {% else %}status-poor{% endif %}">
+                    {% if student.attendance >= 80 %}Excellent
+                    {% elif student.attendance >= 60 %}Average
+                    {% else %}Needs Improvement{% endif %}
+                </span>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-title">Assignments</div>
+                <div class="metric-value">{{ student.assignment_score }}%</div>
+                <span class="metric-status 
+                    {% if student.assignment_score >= 80 %}status-excellent
+                    {% elif student.assignment_score >= 60 %}status-average
+                    {% else %}status-poor{% endif %}">
+                    {% if student.assignment_score >= 80 %}Excellent
+                    {% elif student.assignment_score >= 60 %}Average
+                    {% else %}Needs Improvement{% endif %}
+                </span>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-title">Quizzes</div>
+                <div class="metric-value">{{ student.quiz_score }}%</div>
+                <span class="metric-status 
+                    {% if student.quiz_score >= 80 %}status-excellent
+                    {% elif student.quiz_score >= 60 %}status-average
+                    {% else %}status-poor{% endif %}">
+                    {% if student.quiz_score >= 80 %}Excellent
+                    {% elif student.quiz_score >= 60 %}Average
+                    {% else %}Needs Improvement{% endif %}
+                </span>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-title">Time Spent</div>
+                <div class="metric-value">{{ student.time_spent }} hrs/week</div>
+                <span class="metric-status 
+                    {% if student.time_spent >= 30 %}status-excellent
+                    {% elif student.time_spent >= 20 %}status-average
+                    {% else %}status-poor{% endif %}">
+                    {% if student.time_spent >= 30 %}Excellent
+                    {% elif student.time_spent >= 20 %}Average
+                    {% else %}Needs More Study{% endif %}
+                </span>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-title">Forum Posts</div>
+                <div class="metric-value">{{ student.forum_posts }}</div>
+                <span class="metric-status 
+                    {% if student.forum_posts >= 10 %}status-excellent
+                    {% elif student.forum_posts >= 5 %}status-average
+                    {% else %}status-poor{% endif %}">
+                    {% if student.forum_posts >= 10 %}Active
+                    {% elif student.forum_posts >= 5 %}Moderate
+                    {% else %}Inactive{% endif %}
+                </span>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-title">Resources Viewed</div>
+                <div class="metric-value">{{ student.resources_viewed }}</div>
+                <span class="metric-status 
+                    {% if student.resources_viewed >= 30 %}status-excellent
+                    {% elif student.resources_viewed >= 15 %}status-average
+                    {% else %}status-poor{% endif %}">
+                    {% if student.resources_viewed >= 30 %}High
+                    {% elif student.resources_viewed >= 15 %}Average
+                    {% else %}Low{% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+    
+    {% if suggestions %}
+    <div class="section">
+        <h2>Improvement Suggestions</h2>
+        {% for sugg in suggestions %}
+        <div class="suggestion-item priority-{{ sugg.priority }}">
+            <strong>{{ sugg.get_category_display }}:</strong> {{ sugg.suggestion }}
+            {% if sugg.action_items %}
+            <ul style="margin-top: 5px; margin-bottom: 0;">
+                {% for item in sugg.action_items %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+</body>
+</html>

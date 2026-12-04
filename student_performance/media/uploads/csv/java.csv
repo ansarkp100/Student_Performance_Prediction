@@ -1,0 +1,11 @@
+student_id,first_name,last_name,email,attendance,assignment_score,quiz_score,time_spent,forum_posts,resources_viewed
+JA1001,Kevin,Moore,kevin.m@university.edu,94.0,88.0,90.0,28.0,12,46
+JA1002,Laura,White,laura.w@university.edu,86.0,80.0,82.0,23.0,8,36
+JA1003,Daniel,Harris,daniel.h@university.edu,68.0,70.0,72.0,18.0,6,29
+JA1004,Sophia,Clark,sophia.c@university.edu,99.0,96.0,97.0,33.0,17,55
+JA1005,Matthew,Lewis,matthew.l@university.edu,58.0,60.0,62.0,15.0,4,23
+JA1006,Olivia,Robinson,olivia.r@university.edu,78.0,75.0,77.0,20.0,7,32
+JA1007,Andrew,Walker,andrew.w@university.edu,42.0,48.0,50.0,11.0,3,17
+JA1008,Emma,Young,emma.y@university.edu,90.0,87.0,89.0,26.5,10,43
+JA1009,James,Allen,james.a@university.edu,100.0,98.0,99.0,36.0,21,60
+JA1010,Nina,Lopez,nina.l@university.edu,62.0,65.0,67.0,16.0,5,25

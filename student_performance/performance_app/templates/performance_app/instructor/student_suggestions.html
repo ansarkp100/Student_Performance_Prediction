@@ -1,0 +1,384 @@
+{% extends 'performance_app/base.html' %}
+
+{% block title %}Suggestions for {{ student.first_name }} {{ student.last_name }}{% endblock %}
+{% block header %}Student Improvement Suggestions{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8 mx-auto">
+        <!-- Student Info Card -->
+        <div class="card bg-primary text-white mb-4">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-user-graduate fa-3x"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h4 class="mb-1">{{ student.first_name }} {{ student.last_name }}</h4>
+                        <p class="mb-0">
+                            <i class="fas fa-id-card me-2"></i>{{ student.student_id }} |
+                            <i class="fas fa-book me-2"></i>{{ student.course.course_name }} |
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            {% if student.is_at_risk %}
+                                <span class="badge bg-danger">AT RISK</span>
+                            {% else %}
+                                <span class="badge bg-success">Safe</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI-Generated Suggestions -->
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-robot me-2"></i>AI-Generated Suggestions</h5>
+                <span class="badge bg-light text-dark">Based on Performance Data</span>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    These suggestions are automatically generated based on the student's performance metrics.
+                </div>
+                
+                <!-- Attendance Suggestions -->
+                {% if student.attendance < 75 %}
+                <div class="suggestion-card mb-3 p-3 border rounded border-danger bg-light-danger">
+                    <div class="d-flex">
+                        <div class="me-3">
+                            <span class="badge bg-danger">HIGH</span>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-2"><i class="fas fa-calendar-check me-2 text-danger"></i>Improve Attendance ({{ student.attendance }}%)</h6>
+                            <p class="mb-2">Attendance is below the recommended 75%. This significantly impacts learning.</p>
+                            <ul class="mb-2">
+                                <li>Set reminders for all classes</li>
+                                <li>Contact instructor for missed materials</li>
+                                <li>Form a study group for accountability</li>
+                            </ul>
+                            <button class="btn btn-sm btn-outline-primary add-suggestion-btn" 
+                                    data-category="attendance"
+                                    data-suggestion="Set reminders for all classes and contact instructor for missed materials"
+                                    data-priority="high">
+                                <i class="fas fa-plus"></i> Add as Suggestion
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Quiz Performance Suggestions -->
+                {% if student.quiz_score < 65 %}
+                <div class="suggestion-card mb-3 p-3 border rounded border-warning bg-light-warning">
+                    <div class="d-flex">
+                        <div class="me-3">
+                            <span class="badge bg-warning text-dark">MEDIUM</span>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-2"><i class="fas fa-question-circle me-2 text-warning"></i>Improve Quiz Scores ({{ student.quiz_score }}%)</h6>
+                            <p class="mb-2">Quiz performance needs improvement.</p>
+                            <ul class="mb-2">
+                                <li>Review quiz material before each class</li>
+                                <li>Complete practice quizzes</li>
+                                <li>Form study groups for quiz preparation</li>
+                            </ul>
+                            <button class="btn btn-sm btn-outline-primary add-suggestion-btn" 
+                                    data-category="quiz"
+                                    data-suggestion="Review quiz material before each class and complete practice quizzes"
+                                    data-priority="medium">
+                                <i class="fas fa-plus"></i> Add as Suggestion
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Assignment Performance Suggestions -->
+                {% if student.assignment_score < 65 %}
+                <div class="suggestion-card mb-3 p-3 border rounded border-warning bg-light-warning">
+                    <div class="d-flex">
+                        <div class="me-3">
+                            <span class="badge bg-warning text-dark">MEDIUM</span>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-2"><i class="fas fa-file-alt me-2 text-warning"></i>Improve Assignment Scores ({{ student.assignment_score }}%)</h6>
+                            <p class="mb-2">Assignment scores are below average.</p>
+                            <ul class="mb-2">
+                                <li>Start assignments early</li>
+                                <li>Use rubrics to check work</li>
+                                <li>Submit drafts for feedback</li>
+                            </ul>
+                            <button class="btn btn-sm btn-outline-primary add-suggestion-btn" 
+                                    data-category="assignment"
+                                    data-suggestion="Start assignments early and use rubrics to check work"
+                                    data-priority="medium">
+                                <i class="fas fa-plus"></i> Add as Suggestion
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Time Management Suggestions -->
+                {% if student.time_spent < 20 %}
+                <div class="suggestion-card mb-3 p-3 border rounded border-danger bg-light-danger">
+                    <div class="d-flex">
+                        <div class="me-3">
+                            <span class="badge bg-danger">HIGH</span>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-2"><i class="fas fa-clock me-2 text-danger"></i>Increase Study Time ({{ student.time_spent }} hrs)</h6>
+                            <p class="mb-2">Study time is below recommended hours.</p>
+                            <ul class="mb-2">
+                                <li>Create a weekly study schedule</li>
+                                <li>Use Pomodoro technique</li>
+                                <li>Track time spent on different subjects</li>
+                            </ul>
+                            <button class="btn btn-sm btn-outline-primary add-suggestion-btn" 
+                                    data-category="time"
+                                    data-suggestion="Create a weekly study schedule and use Pomodoro technique"
+                                    data-priority="high">
+                                <i class="fas fa-plus"></i> Add as Suggestion
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Participation Suggestions -->
+                {% if student.forum_posts < 5 %}
+                <div class="suggestion-card mb-3 p-3 border rounded border-info bg-light-info">
+                    <div class="d-flex">
+                        <div class="me-3">
+                            <span class="badge bg-info">LOW</span>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-2"><i class="fas fa-comments me-2 text-info"></i>Increase Participation ({{ student.forum_posts }} posts)</h6>
+                            <p class="mb-2">Increasing forum participation can enhance learning.</p>
+                            <ul class="mb-2">
+                                <li>Post at least 2 questions/comments per week</li>
+                                <li>Respond to classmates' posts</li>
+                                <li>Share useful resources</li>
+                            </ul>
+                            <button class="btn btn-sm btn-outline-primary add-suggestion-btn" 
+                                    data-category="participation"
+                                    data-suggestion="Post at least 2 questions/comments per week in the forum"
+                                    data-priority="low">
+                                <i class="fas fa-plus"></i> Add as Suggestion
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- No Issues -->
+                {% if student.attendance >= 75 and student.quiz_score >= 65 and student.assignment_score >= 65 and student.time_spent >= 20 and student.forum_posts >= 5 %}
+                <div class="text-center py-4">
+                    <i class="fas fa-check-circle fa-4x text-success mb-3"></i>
+                    <h5>No Critical Issues Found</h5>
+                    <p class="text-muted">This student is performing well across all metrics.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Custom Suggestion Form -->
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-pen me-2"></i>Add Custom Suggestion</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{% url 'save_student_suggestion' student.student_id %}">
+                    {% csrf_token %}
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Category</label>
+                            <select name="category" class="form-select" required>
+                            <option value="">Select Category</option>
+                            {% for code, name in category_choices %}
+                            <option value="{{ code }}">{{ name }}</option>
+                            {% endfor %}
+                        </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Priority</label>
+                            <select name="priority" class="form-select" required>
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Suggestion</label>
+                        <textarea name="suggestion" class="form-control" rows="3" 
+                                  placeholder="Enter your suggestion for the student..." required></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Action Items (one per line)</label>
+                        <textarea name="action_items" class="form-control" rows="3" 
+                                  placeholder="• Review chapter 3-5&#10;• Complete practice exercises&#10;• Attend office hours"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Resource Links (optional)</label>
+                        <div id="resource-container">
+                            <div class="input-group mb-2">
+                                <input type="text" name="resource_title[]" class="form-control" placeholder="Resource title">
+                                <input type="url" name="resource_url[]" class="form-control" placeholder="Resource URL">
+                                <button type="button" class="btn btn-outline-success add-resource">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-save me-2"></i>Save Suggestion
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Existing Suggestions -->
+        <div class="card">
+            <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-list me-2"></i>Saved Suggestions</h5>
+                <span class="badge bg-light text-dark">{{ suggestions|length }} Total</span>
+            </div>
+            <div class="card-body">
+                {% if suggestions %}
+                    {% for sugg in suggestions %}
+                    <div class="saved-suggestion mb-3 p-3 border rounded 
+                        {% if sugg.priority == 'high' %}border-danger bg-light-danger
+                        {% elif sugg.priority == 'medium' %}border-warning bg-light-warning
+                        {% else %}border-info bg-light-info{% endif %}">
+                        
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="badge 
+                                        {% if sugg.priority == 'high' %}bg-danger
+                                        {% elif sugg.priority == 'medium' %}bg-warning text-dark
+                                        {% else %}bg-info{% endif %} me-2">
+                                        {{ sugg.get_priority_display }}
+                                    </span>
+                                    <span class="badge bg-secondary me-2">{{ sugg.get_category_display }}</span>
+                                    <small class="text-muted">{{ sugg.created_at|date:"M d, Y" }}</small>
+                                </div>
+                                
+                                <p class="mb-2">{{ sugg.suggestion }}</p>
+                                
+                                {% if sugg.action_items %}
+                                <div class="mb-2">
+                                    <strong>Action Items:</strong>
+                                    <ul class="mb-0">
+                                        {% for item in sugg.action_items %}
+                                        <li>{{ item }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                {% endif %}
+                                
+                                {% if sugg.resources %}
+                                <div>
+                                    <strong>Resources:</strong>
+                                    <ul class="mb-0">
+                                        {% for resource in sugg.resources %}
+                                        <li><a href="{{ resource.url }}" target="_blank">{{ resource.title }}</a></li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="ms-3">
+                                <form method="post" action="{% url 'delete_student_suggestion' sugg.id %}" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" 
+                                            onclick="return confirm('Delete this suggestion?')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted text-center py-4">No suggestions added yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-light-danger { background-color: rgba(220, 53, 69, 0.05); }
+.bg-light-warning { background-color: rgba(255, 193, 7, 0.05); }
+.bg-light-info { background-color: rgba(13, 202, 240, 0.05); }
+
+.suggestion-card {
+    transition: all 0.3s ease;
+}
+
+.suggestion-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.saved-suggestion {
+    transition: all 0.3s ease;
+}
+
+.saved-suggestion:hover {
+    background-color: #f8f9fa;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add resource button
+    const addResourceBtn = document.querySelector('.add-resource');
+    const resourceContainer = document.getElementById('resource-container');
+    
+    if (addResourceBtn) {
+        addResourceBtn.addEventListener('click', function() {
+            const newResource = document.createElement('div');
+            newResource.className = 'input-group mb-2';
+            newResource.innerHTML = `
+                <input type="text" name="resource_title[]" class="form-control" placeholder="Resource title">
+                <input type="url" name="resource_url[]" class="form-control" placeholder="Resource URL">
+                <button type="button" class="btn btn-outline-danger remove-resource">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            resourceContainer.appendChild(newResource);
+            
+            newResource.querySelector('.remove-resource').addEventListener('click', function() {
+                newResource.remove();
+            });
+        });
+    }
+    
+    // Quick add suggestion buttons
+    document.querySelectorAll('.add-suggestion-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const category = this.dataset.category;
+            const suggestion = this.dataset.suggestion;
+            const priority = this.dataset.priority;
+            
+            // Pre-fill the form
+            document.querySelector('select[name="category"]').value = category;
+            document.querySelector('textarea[name="suggestion"]').value = suggestion;
+            document.querySelector('select[name="priority"]').value = priority;
+            
+            // Scroll to form
+            document.querySelector('.card.bg-success').scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+});
+</script>
+{% endblock %}

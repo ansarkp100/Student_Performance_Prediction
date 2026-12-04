@@ -1,0 +1,265 @@
+{% extends 'performance_app/base.html' %}
+
+{% block title %}{{ student.first_name }} {{ student.last_name }} - Student Details{% endblock %}
+{% block header %}Student Details{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <!-- Student Profile Card -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-id-card me-2"></i>Student Profile</h5>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <div class="avatar-circle mx-auto bg-primary text-white d-flex align-items-center justify-content-center" 
+                         style="width: 100px; height: 100px; font-size: 40px; border-radius: 50%;">
+                        {{ student.first_name|first|upper }}{{ student.last_name|first|upper }}
+                    </div>
+                </div>
+                <h3>{{ student.first_name }} {{ student.last_name }}</h3>
+                <p class="text-muted">
+                    <i class="fas fa-id-badge me-1"></i>{{ student.student_id }}
+                </p>
+                
+                <hr>
+                
+                <div class="text-start">
+                    <p class="mb-2">
+                        <i class="fas fa-envelope text-primary me-2"></i>
+                        <strong>Email:</strong> {{ student.email }}
+                    </p>
+                    <p class="mb-2">
+                        <i class="fas fa-book text-success me-2"></i>
+                        <strong>Course:</strong> {{ student.course.course_name }}
+                    </p>
+                    <p class="mb-2">
+                        <i class="fas fa-calendar-alt text-info me-2"></i>
+                        <strong>Enrolled:</strong> {{ student.created_at|date:"M d, Y" }}
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Performance Summary Card -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header {% if student.is_at_risk %}bg-danger{% else %}bg-success{% endif %} text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Performance Summary</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6 text-center mb-3">
+                        <div class="p-3 border rounded">
+                            <h3 class="mb-0 {% if student.predicted_performance == 'excellent' %}text-success{% elif student.predicted_performance == 'good' %}text-info{% elif student.predicted_performance == 'average' %}text-warning{% else %}text-danger{% endif %}">
+                                {{ student.predicted_performance|default:"N/A"|title }}
+                            </h3>
+                            <small class="text-muted">Performance</small>
+                        </div>
+                    </div>
+                    <div class="col-6 text-center mb-3">
+                        <div class="p-3 border rounded">
+                            <h3 class="mb-0 {% if student.is_at_risk %}text-danger{% else %}text-success{% endif %}">
+                                {% if student.is_at_risk %}At Risk{% else %}Safe{% endif %}
+                            </h3>
+                            <small class="text-muted">Risk Status</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-2">
+                    <strong>Prediction Confidence:</strong>
+                    <div class="progress mt-1" style="height: 25px;">
+                        <div class="progress-bar 
+                            {% if confidence >= 80 %}bg-success
+                            {% elif confidence >= 60 %}bg-info
+                            {% elif confidence >= 40 %}bg-warning
+                            {% else %}bg-danger{% endif %} 
+                            d-flex align-items-center justify-content-center" 
+                            style="width: {{ confidence|default:'85' }}%;">
+                            <strong>{{ confidence|default:'85' }}%</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <!-- Academic Metrics Grid -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Academic Metrics</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="metric-card p-3 text-center border rounded h-100 {% if student.attendance < 70 %}border-danger bg-light-danger{% endif %}">
+                            <i class="fas fa-calendar-check fa-2x text-primary mb-2"></i>
+                            <h2 class="mb-1">{{ student.attendance }}%</h2>
+                            <p class="mb-0 text-muted">Attendance</p>
+                            {% if student.attendance < 70 %}
+                                <span class="badge bg-danger mt-2">Needs Improvement</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-card p-3 text-center border rounded h-100 {% if student.assignment_score < 60 %}border-danger bg-light-danger{% endif %}">
+                            <i class="fas fa-file-alt fa-2x text-success mb-2"></i>
+                            <h2 class="mb-1">{{ student.assignment_score }}%</h2>
+                            <p class="mb-0 text-muted">Assignments</p>
+                            {% if student.assignment_score < 60 %}
+                                <span class="badge bg-danger mt-2">Needs Improvement</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-card p-3 text-center border rounded h-100 {% if student.quiz_score < 60 %}border-danger bg-light-danger{% endif %}">
+                            <i class="fas fa-question-circle fa-2x text-info mb-2"></i>
+                            <h2 class="mb-1">{{ student.quiz_score }}%</h2>
+                            <p class="mb-0 text-muted">Quizzes</p>
+                            {% if student.quiz_score < 60 %}
+                                <span class="badge bg-danger mt-2">Needs Improvement</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-card p-3 text-center border rounded h-100">
+                            <i class="fas fa-clock fa-2x text-warning mb-2"></i>
+                            <h2 class="mb-1">{{ student.time_spent }}h</h2>
+                            <p class="mb-0 text-muted">Time Spent</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-card p-3 text-center border rounded h-100">
+                            <i class="fas fa-comments fa-2x text-purple mb-2"></i>
+                            <h2 class="mb-1">{{ student.forum_posts }}</h2>
+                            <p class="mb-0 text-muted">Forum Posts</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-card p-3 text-center border rounded h-100">
+                            <i class="fas fa-video fa-2x text-orange mb-2"></i>
+                            <h2 class="mb-1">{{ student.resources_viewed }}</h2>
+                            <p class="mb-0 text-muted">Resources Viewed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions - ROLE BASED -->
+{% if user_profile.role != 'admin' %}
+<div class="card shadow-sm">
+    <div class="card-header bg-secondary text-white">
+        <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>Quick Actions</h5>
+    </div>
+    <div class="card-body">
+
+    <!-- INSTRUCTOR ACTIONS -->
+    {% if user_profile.role == 'instructor' %}
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="d-grid gap-2">
+                <a href="{% url 'instructor_student_suggestions' student.student_id %}" class="btn btn-warning btn-lg">
+                    <i class="fas fa-lightbulb me-2"></i>Add/Manage Suggestions
+                </a>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="d-grid gap-2">
+                <a href="{% url 'students_list' %}?course={{ student.course.id }}" class="btn btn-outline-success btn-lg">
+                    <i class="fas fa-users me-2"></i>View Class Students
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- STUDENT ACTIONS -->
+    {% elif user_profile.role == 'student' %}
+    <div class="row">
+        <div class="col-md-6">
+            <div class="d-grid gap-2">
+                <a href="{% url 'student_predictions' %}" class="btn btn-info btn-lg">
+                    <i class="fas fa-chart-line me-2"></i>View My Predictions
+                </a>
+                <a href="{% url 'student_courses' %}" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-book me-2"></i>My Courses
+                </a>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="d-grid gap-2">
+                <a href="{% url 'student_pdf_report' student.student_id %}" class="btn btn-outline-success btn-lg" target="_blank">
+                    <i class="fas fa-file-pdf me-2"></i>Download PDF Report
+                </a>
+                <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary btn-lg">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+
+
+    </div>
+</div>
+{% endif %}
+
+</div>
+        </div>
+        
+        <!-- Notes Section (Only for Instructors) -->
+        {% if user_profile.role == 'instructor' and student.notes %}
+        <div class="card mt-4 shadow-sm">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="fas fa-sticky-note me-2"></i>Notes</h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-0">{{ student.notes }}</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.text-purple { color: #9b59b6; }
+.text-orange { color: #e67e22; }
+.bg-light-danger { background-color: rgba(220, 53, 69, 0.05); }
+
+.metric-card {
+    transition: all 0.3s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.avatar-circle {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card-header {
+    border-bottom: none;
+    font-weight: 600;
+}
+</style>
+{% endblock %}

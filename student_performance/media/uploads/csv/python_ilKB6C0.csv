@@ -1,0 +1,11 @@
+student_id,first_name,last_name,email,attendance,assignment_score,quiz_score,time_spent,forum_posts,resources_viewed
+PY1001,Alice,Martin,alice.m@university.edu,96.0,90.0,92.0,30.0,14,50
+PY1002,Brian,Lee,brian.l@university.edu,88.0,82.0,85.0,24.0,9,38
+PY1003,Chris,Walker,chris.w@university.edu,70.0,68.0,72.0,19.0,6,30
+PY1004,Diana,Hall,diana.h@university.edu,99.0,95.0,97.0,34.0,18,56
+PY1005,Ethan,Young,ethan.y@university.edu,60.0,62.0,58.0,16.0,5,24
+PY1006,Fiona,King,fiona.k@university.edu,82.0,78.0,80.0,22.0,8,36
+PY1007,George,Scott,george.s@university.edu,45.0,50.0,48.0,11.0,3,18
+PY1008,Helen,Green,helen.g@university.edu,91.0,88.0,90.0,27.0,11,44
+PY1009,Ian,Adams,ian.a@university.edu,100.0,98.0,99.0,36.0,20,60
+PY1010,Julia,Baker,julia.b@university.edu,55.0,60.0,58.0,14.0,4,22
